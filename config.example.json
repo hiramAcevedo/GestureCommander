@@ -1,0 +1,38 @@
+{
+  "mappings": [
+    {
+      "gesture": "3finger_2tap",
+      "action": "screenshot_selection_clipboard",
+      "enabled": true
+    },
+    {
+      "gesture": "4finger_2tap",
+      "action": "screenshot_selection_file",
+      "enabled": true
+    },
+    {
+      "gesture": "3finger_3tap",
+      "action": "screenshot_window_clipboard",
+      "enabled": true
+    },
+    {
+      "gesture": "4finger_3tap",
+      "action": "screenshot_window_file",
+      "enabled": true
+    },
+    {
+      "gesture": "5finger_2tap",
+      "action": "mission_control",
+      "enabled": true
+    },
+    {
+      "gesture": "2finger_2tap",
+      "action": "launchpad",
+      "enabled": false
+    }
+  ],
+  "launchAtLogin": false,
+  "showInMenuBar": true,
+  "showNotifications": true,
+  "screenshotSavePath": "~/Desktop"
+}

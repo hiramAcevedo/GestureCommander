@@ -1,0 +1,52 @@
+# ═══════════════════════════════════════════════════════════
+# GestureCommander - .gitignore
+# ═══════════════════════════════════════════════════════════
+
+# Swift Package Manager
+.build/
+.swiftpm/
+Package.resolved
+
+# Xcode
+*.xcodeproj/
+*.xcworkspace/
+xcuserdata/
+DerivedData/
+*.pbxuser
+*.mode1v3
+*.mode2v3
+*.perspectivev3
+*.xccheckout
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# App Bundle (se genera con create-app.sh)
+*.app/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+
+# Temporal
+/tmp/
+*.tmp
+
+# User config (el ejemplo sí se trackea)
+# La configuración real está en ~/Library/Application Support/
