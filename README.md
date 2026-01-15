@@ -86,6 +86,7 @@ La configuración se guarda automáticamente en:
 
 ### Gestos Disponibles
 
+#### Gestos Básicos
 | Gesto | Identificador |
 |-------|---------------|
 | 2 dedos, 2 toques | `2finger_2tap` |
@@ -94,6 +95,16 @@ La configuración se guarda automáticamente en:
 | 3 dedos, 3 toques | `3finger_3tap` |
 | 4 dedos, 3 toques | `4finger_3tap` |
 | 5 dedos, 2 toques | `5finger_2tap` |
+
+#### Gestos con Modificadores
+| Gesto | Identificador |
+|-------|---------------|
+| Ctrl + 3 dedos, 2 toques | `ctrl_3finger_2tap` |
+| Ctrl + 4 dedos, 2 toques | `ctrl_4finger_2tap` |
+| Cmd + 3 dedos, 2 toques | `cmd_3finger_2tap` |
+| Cmd + 4 dedos, 2 toques | `cmd_4finger_2tap` |
+| Opt + 3 dedos, 2 toques | `opt_3finger_2tap` |
+| Opt + 4 dedos, 2 toques | `opt_4finger_2tap` |
 
 ### Acciones Disponibles
 
@@ -105,12 +116,42 @@ La configuración se guarda automáticamente en:
 | Captura ventana → Archivo | `screenshot_window_file` |
 | Captura pantalla → Portapapeles | `screenshot_full_clipboard` |
 | Captura pantalla → Archivo | `screenshot_full_file` |
+| **Selección Bloqueada (Toggle)** | `selection_lock_toggle` |
+| Selección Bloqueada (Activar) | `selection_lock_activate` |
+| Selección Bloqueada (Desactivar) | `selection_lock_deactivate` |
 | Mission Control | `mission_control` |
 | Launchpad | `launchpad` |
 | Mostrar Escritorio | `show_desktop` |
 | Bloquear Pantalla | `lock_screen` |
 | Abrir Terminal | `open_terminal` |
 | Abrir Finder | `open_app_finder` |
+
+### 🔒 Selección Bloqueada (Selection Lock)
+
+Esta función especial permite seleccionar texto fácilmente usando el scroll del trackpad:
+
+**¿Cómo funciona?**
+1. Haz **2 toques con 5 dedos** en el trackpad → 🔒 Se activa
+2. Haz **scroll con 2 dedos** → El texto se va seleccionando
+3. Usa las **teclas Fn** normalmente (play/pause, volumen, etc.)
+4. Haz **clic** o **repite el gesto** → 🔓 Se desactiva
+5. El texto queda seleccionado → Copia con `Cmd+C`
+
+**Ventajas:**
+- ✅ No necesitas mantener ninguna tecla presionada
+- ✅ Las teclas Fn (multimedia, volumen) funcionan normalmente
+- ✅ Ideal para copiar texto mientras ves videos/escuchas audio
+
+**Configuración por defecto:**
+```json
+{
+  "gesture": "5finger_2tap",
+  "action": "selection_lock_toggle",
+  "enabled": true
+}
+```
+
+**Caso de uso:** Ver un video con transcripción, seleccionar texto con scroll, pausar el video con la tecla Fn, copiar el texto seleccionado.
 
 ### Ejemplo de Configuración
 

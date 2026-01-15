@@ -84,12 +84,25 @@ func MTDeviceStop(_ device: MTDeviceRef) -> Void
 // MARK: - Gesture Types
 
 enum GestureType: String, Codable, CaseIterable {
+    // Gestos básicos
     case twoFingerDoubleTap = "2finger_2tap"
     case threeFingerDoubleTap = "3finger_2tap"
     case fourFingerDoubleTap = "4finger_2tap"
     case threeFingerTripleTap = "3finger_3tap"
     case fourFingerTripleTap = "4finger_3tap"
     case fiveFingerDoubleTap = "5finger_2tap"
+    
+    // Gestos con Ctrl
+    case ctrlThreeFingerDoubleTap = "ctrl_3finger_2tap"
+    case ctrlFourFingerDoubleTap = "ctrl_4finger_2tap"
+    
+    // Gestos con Cmd
+    case cmdThreeFingerDoubleTap = "cmd_3finger_2tap"
+    case cmdFourFingerDoubleTap = "cmd_4finger_2tap"
+    
+    // Gestos con Option/Alt
+    case optThreeFingerDoubleTap = "opt_3finger_2tap"
+    case optFourFingerDoubleTap = "opt_4finger_2tap"
     
     var description: String {
         switch self {
@@ -99,7 +112,46 @@ enum GestureType: String, Codable, CaseIterable {
         case .threeFingerTripleTap: return "3 dedos, 3 toques"
         case .fourFingerTripleTap: return "4 dedos, 3 toques"
         case .fiveFingerDoubleTap: return "5 dedos, 2 toques"
+        case .ctrlThreeFingerDoubleTap: return "Ctrl + 3 dedos, 2 toques"
+        case .ctrlFourFingerDoubleTap: return "Ctrl + 4 dedos, 2 toques"
+        case .cmdThreeFingerDoubleTap: return "Cmd + 3 dedos, 2 toques"
+        case .cmdFourFingerDoubleTap: return "Cmd + 4 dedos, 2 toques"
+        case .optThreeFingerDoubleTap: return "Opt + 3 dedos, 2 toques"
+        case .optFourFingerDoubleTap: return "Opt + 4 dedos, 2 toques"
         }
+    }
+}
+
+// MARK: - Keyboard Modifiers Helper
+
+struct KeyboardModifiers {
+    static var current: NSEvent.ModifierFlags {
+        return NSEvent.modifierFlags
+    }
+    
+    static var hasControl: Bool {
+        return current.contains(.control)
+    }
+    
+    static var hasCommand: Bool {
+        return current.contains(.command)
+    }
+    
+    static var hasOption: Bool {
+        return current.contains(.option)
+    }
+    
+    static var hasShift: Bool {
+        return current.contains(.shift)
+    }
+    
+    static var description: String {
+        var parts: [String] = []
+        if hasControl { parts.append("Ctrl") }
+        if hasCommand { parts.append("Cmd") }
+        if hasOption { parts.append("Opt") }
+        if hasShift { parts.append("Shift") }
+        return parts.isEmpty ? "" : parts.joined(separator: "+") + " + "
     }
 }
 
@@ -302,21 +354,63 @@ class MultitouchManager {
         let tapCount = sequence.count
         var detectedGesture: GestureType?
         
-        switch (firstCount, tapCount) {
-        case (2, 2):
-            detectedGesture = .twoFingerDoubleTap
-        case (3, 2):
-            detectedGesture = .threeFingerDoubleTap
-        case (4, 2):
-            detectedGesture = .fourFingerDoubleTap
-        case (3, 3):
-            detectedGesture = .threeFingerTripleTap
-        case (4, 3):
-            detectedGesture = .fourFingerTripleTap
-        case (5, 2):
-            detectedGesture = .fiveFingerDoubleTap
-        default:
-            break
+        // Capturar estado de modificadores
+        let hasCtrl = KeyboardModifiers.hasControl
+        let hasCmd = KeyboardModifiers.hasCommand
+        let hasOpt = KeyboardModifiers.hasOption
+        
+        if debugMode && (hasCtrl || hasCmd || hasOpt) {
+            debugLog("   ⌨️ Modificadores: \(KeyboardModifiers.description)")
+        }
+        
+        // Primero verificar gestos con modificadores (tienen prioridad)
+        if hasCtrl {
+            switch (firstCount, tapCount) {
+            case (3, 2):
+                detectedGesture = .ctrlThreeFingerDoubleTap
+            case (4, 2):
+                detectedGesture = .ctrlFourFingerDoubleTap
+            default:
+                break
+            }
+        } else if hasCmd {
+            switch (firstCount, tapCount) {
+            case (3, 2):
+                detectedGesture = .cmdThreeFingerDoubleTap
+            case (4, 2):
+                detectedGesture = .cmdFourFingerDoubleTap
+            default:
+                break
+            }
+        } else if hasOpt {
+            switch (firstCount, tapCount) {
+            case (3, 2):
+                detectedGesture = .optThreeFingerDoubleTap
+            case (4, 2):
+                detectedGesture = .optFourFingerDoubleTap
+            default:
+                break
+            }
+        }
+        
+        // Si no hay modificadores o el gesto con modificador no está definido, usar gesto básico
+        if detectedGesture == nil {
+            switch (firstCount, tapCount) {
+            case (2, 2):
+                detectedGesture = .twoFingerDoubleTap
+            case (3, 2):
+                detectedGesture = .threeFingerDoubleTap
+            case (4, 2):
+                detectedGesture = .fourFingerDoubleTap
+            case (3, 3):
+                detectedGesture = .threeFingerTripleTap
+            case (4, 3):
+                detectedGesture = .fourFingerTripleTap
+            case (5, 2):
+                detectedGesture = .fiveFingerDoubleTap
+            default:
+                break
+            }
         }
         
         if let gesture = detectedGesture {

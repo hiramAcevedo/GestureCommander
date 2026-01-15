@@ -24,10 +24,14 @@ struct AppConfig: Codable {
     static var `default`: AppConfig {
         return AppConfig(
             mappings: [
+                // Gestos básicos para capturas
                 GestureMapping(gesture: .threeFingerDoubleTap, action: "screenshot_selection_clipboard"),
                 GestureMapping(gesture: .fourFingerDoubleTap, action: "screenshot_selection_file"),
                 GestureMapping(gesture: .threeFingerTripleTap, action: "screenshot_window_clipboard"),
                 GestureMapping(gesture: .fourFingerTripleTap, action: "screenshot_window_file"),
+                
+                // 5 dedos para selección bloqueada (toggle, no requiere mantener teclas)
+                GestureMapping(gesture: .fiveFingerDoubleTap, action: "selection_lock_toggle"),
             ],
             launchAtLogin: false,
             showInMenuBar: true,

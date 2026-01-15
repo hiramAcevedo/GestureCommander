@@ -66,6 +66,19 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         registry.register(ToggleDNDAction())
         registry.register(ClipboardHistoryAction())
         
+        // Selección bloqueada (Ctrl + gesto)
+        registry.register(SelectionLockAction())
+        registry.register(SelectionLockActivateAction())
+        registry.register(SelectionLockDeactivateAction())
+        
+        // Configurar callback para mostrar estado de selección bloqueada
+        SelectionLockManager.shared.onStateChange = { [weak self] isLocked in
+            let message = isLocked 
+                ? "🔒 Selección bloqueada - Haz scroll para seleccionar"
+                : "🔓 Selección desbloqueada"
+            self?.statusBar.showNotification(title: "GestureCommander", body: message)
+        }
+        
         // Puedes agregar más acciones personalizadas aquí
         // registry.register(OpenAppAction(appName: "Safari"))
         // registry.register(ShellCommandAction(id: "custom", name: "Mi Comando", command: "echo hola"))

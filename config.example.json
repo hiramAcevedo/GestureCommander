@@ -22,12 +22,22 @@
     },
     {
       "gesture": "5finger_2tap",
-      "action": "mission_control",
+      "action": "selection_lock_toggle",
       "enabled": true
     },
     {
-      "gesture": "2finger_2tap",
+      "gesture": "opt_3finger_2tap",
+      "action": "mission_control",
+      "enabled": false
+    },
+    {
+      "gesture": "cmd_3finger_2tap",
       "action": "launchpad",
+      "enabled": false
+    },
+    {
+      "gesture": "opt_3finger_2tap",
+      "action": "show_desktop",
       "enabled": false
     }
   ],
