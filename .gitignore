@@ -2,16 +2,20 @@
 # GestureCommander - .gitignore
 # ═══════════════════════════════════════════════════════════
 
-# Swift Package Manager
+# Swift Package Manager - Build artifacts
+.build
 .build/
+.build/**
+.swiftpm
 .swiftpm/
+.swiftpm/**
 Package.resolved
 
 # Xcode
-*.xcodeproj/
-*.xcworkspace/
-xcuserdata/
-DerivedData/
+*.xcodeproj
+*.xcworkspace
+xcuserdata
+DerivedData
 *.pbxuser
 *.mode1v3
 *.mode2v3
@@ -24,7 +28,8 @@ DerivedData/
 *.dSYM
 
 # App Bundle (se genera con create-app.sh)
-*.app/
+*.app
+GestureCommander.app
 
 # macOS
 .DS_Store
@@ -35,8 +40,8 @@ DerivedData/
 .Trashes
 
 # IDE
-.idea/
-.vscode/
+.idea
+.vscode
 *.swp
 *.swo
 *~
@@ -45,8 +50,7 @@ DerivedData/
 *.log
 
 # Temporal
-/tmp/
+tmp/
 *.tmp
 
-# User config (el ejemplo sí se trackea)
-# La configuración real está en ~/Library/Application Support/
+CLAUDE.md

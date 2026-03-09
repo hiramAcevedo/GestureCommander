@@ -66,10 +66,15 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         registry.register(ToggleDNDAction())
         registry.register(ClipboardHistoryAction())
         
-        // Selección bloqueada (Ctrl + gesto)
+        // Selección bloqueada
         registry.register(SelectionLockAction())
         registry.register(SelectionLockActivateAction())
         registry.register(SelectionLockDeactivateAction())
+        
+        // Acciones de pegado rápido
+        registry.register(QuickPasteAction())      // Clic + Pegar + Enter
+        registry.register(PasteAction())           // Solo Pegar
+        registry.register(ClickPasteAction())      // Clic + Pegar
         
         // Configurar callback para mostrar estado de selección bloqueada
         SelectionLockManager.shared.onStateChange = { [weak self] isLocked in

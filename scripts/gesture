@@ -38,18 +38,7 @@ case "$1" in
         fi
         ;;
     install)
-        echo "📦 Instalando $APP_NAME..."
-        cd "$PROJECT_DIR"
-        swift build -c release
-        if [ $? -eq 0 ]; then
-            # Copiar a /usr/local/bin
-            sudo cp "$PROJECT_DIR/.build/release/$APP_NAME" /usr/local/bin/
-            echo "✅ Instalado en /usr/local/bin/$APP_NAME"
-            echo "   Ahora puedes ejecutar '$APP_NAME' desde cualquier lugar"
-        else
-            echo "❌ Error de compilación"
-            exit 1
-        fi
+        "$SCRIPT_DIR/install-app.sh"
         ;;
     *)
         echo "GestureCommander - Control de gestos para trackpad"

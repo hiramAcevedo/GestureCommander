@@ -62,6 +62,10 @@ cat > "$CONTENTS_DIR/Info.plist" << 'EOF'
     <true/>
     <key>NSHumanReadableCopyright</key>
     <string>© 2024 GestureCommander</string>
+    <key>NSScreenCaptureUsageDescription</key>
+    <string>GestureCommander necesita acceso a grabación de pantalla para capturar screenshots con gestos del trackpad.</string>
+    <key>NSAppleEventsUsageDescription</key>
+    <string>GestureCommander necesita controlar otras aplicaciones para ejecutar acciones del sistema.</string>
 </dict>
 </plist>
 EOF

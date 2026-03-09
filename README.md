@@ -3,7 +3,9 @@
 **Gestos personalizados para el trackpad de tu Mac.**  
 Una alternativa gratuita y open source a apps como BetterTouchTool.
 
-> Desarrollado por **Hiram Agustín Acevedo López**
+> Desarrollado por **Hiram Acevedo — 希拉木**
+
+![GestureCommander Menu Bar](screenshot.png)
 
 ---
 
@@ -125,6 +127,9 @@ La configuración se guarda automáticamente en:
 | Bloquear Pantalla | `lock_screen` |
 | Abrir Terminal | `open_terminal` |
 | Abrir Finder | `open_app_finder` |
+| **Clic + Pegar + Enter** | `quick_paste` |
+| Pegar (Cmd+V) | `paste` |
+| Clic + Pegar | `click_paste` |
 
 ### 🔒 Selección Bloqueada (Selection Lock)
 
@@ -298,6 +303,8 @@ GestosTrackpad/
 │   ├── Actions/
 │   │   ├── ActionProtocol.swift     # Protocolo base
 │   │   ├── ScreenshotActions.swift  # Capturas de pantalla
+│   │   ├── SelectionLockAction.swift # Selección bloqueada
+│   │   ├── QuickPasteAction.swift   # Acciones de pegado rápido
 │   │   └── CustomActions.swift      # Acciones personalizadas
 │   ├── Config/
 │   │   └── GestureConfig.swift      # Gestión de configuración
@@ -309,6 +316,7 @@ GestosTrackpad/
 │   ├── stop.sh                # Detener la app
 │   ├── status.sh              # Ver estado
 │   ├── create-app.sh          # Crear bundle .app
+│   ├── install-app.sh         # Instalar en /Applications
 │   ├── install-autostart.sh   # Configurar inicio automático
 │   └── uninstall-autostart.sh # Quitar inicio automático
 ├── config.example.json        # Ejemplo de configuración
@@ -367,7 +375,7 @@ MIT License - Úsalo como quieras 🎉
 
 ## 👨‍💻 Autor
 
-**Hiram Agustín Acevedo López**
+**Hiram Acevedo — 希拉木 · 2026**
 
 ---
 

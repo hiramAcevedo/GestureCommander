@@ -2,8 +2,8 @@
 # Script para iniciar GestureCommander
 
 APP_NAME="GestureCommander"
-APP_PATH="$(dirname "$0")/../.build/release/$APP_NAME"
-DEBUG_APP_PATH="$(dirname "$0")/../.build/debug/$APP_NAME"
+INSTALLED_APP="/Applications/GestureCommander.app"
+LOCAL_APP="$(dirname "$0")/../GestureCommander.app"
 
 # Verificar si ya está corriendo
 if pgrep -x "$APP_NAME" > /dev/null; then
@@ -11,28 +11,28 @@ if pgrep -x "$APP_NAME" > /dev/null; then
     exit 1
 fi
 
-# Buscar el ejecutable
-if [ -f "$APP_PATH" ]; then
-    EXECUTABLE="$APP_PATH"
-elif [ -f "$DEBUG_APP_PATH" ]; then
-    EXECUTABLE="$DEBUG_APP_PATH"
-    echo "⚠️  Usando versión debug (para release: swift build -c release)"
+# Preferir la versión instalada en /Applications (tiene permisos)
+if [ -d "$INSTALLED_APP" ]; then
+    echo "🚀 Iniciando $APP_NAME desde /Applications..."
+    open "$INSTALLED_APP"
+elif [ -d "$LOCAL_APP" ]; then
+    echo "🚀 Iniciando $APP_NAME local..."
+    echo "⚠️  Nota: Para evitar problemas de permisos, instala con:"
+    echo "   ./scripts/install-app.sh"
+    open "$LOCAL_APP"
 else
-    echo "❌ No se encontró el ejecutable. Compila primero con:"
-    echo "   swift build -c release"
+    echo "❌ No se encontró GestureCommander.app"
+    echo "   Compila primero con: ./scripts/create-app.sh"
     exit 1
 fi
 
-echo "🚀 Iniciando $APP_NAME..."
-nohup "$EXECUTABLE" > /tmp/gesture_commander.log 2>&1 &
-sleep 1
+sleep 2
 
 if pgrep -x "$APP_NAME" > /dev/null; then
     echo "✅ $APP_NAME iniciado correctamente (PID: $(pgrep -x $APP_NAME))"
-    echo "   Log: /tmp/gesture_commander.log"
-    echo "   Debug: /tmp/gesture_commander_debug.log"
+    echo "   Log: /tmp/gesture_commander_debug.log"
 else
     echo "❌ Error al iniciar $APP_NAME"
-    echo "   Revisa el log: /tmp/gesture_commander.log"
+    echo "   Puede que necesites dar permisos de Accesibilidad"
     exit 1
 fi
